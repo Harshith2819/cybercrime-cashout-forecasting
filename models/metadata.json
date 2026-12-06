@@ -1,0 +1,23 @@
+{
+  "features": [
+    "lag_1",
+    "lag_7",
+    "rolling_7",
+    "amount_7_log",
+    "hour_risk",
+    "dow",
+    "lat",
+    "lon",
+    "atm_count",
+    "tier"
+  ],
+  "metrics": {
+    "test_start": "2025-04-04",
+    "test_end": "2025-06-23",
+    "pr_auc": 0.488,
+    "roc_auc": 0.732,
+    "count_mae": 0.438
+  },
+  "random_seed": 42,
+  "data_status": "synthetic academic demo"
+}
