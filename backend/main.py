@@ -29,7 +29,7 @@ app = FastAPI(title="Cybercrime Cash-Out Forecasting - Academic Demo", version="
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_origin_regex=r"https://[a-zA-Z0-9-]+\.vercel\.app|http://(localhost|127\.0\.0\.1):\d+",
+    allow_origin_regex=r"https://[a-zA-Z0-9-]+\.(vercel\.app|onrender\.com)|http://(localhost|127\.0\.0\.1):\d+",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -149,7 +149,7 @@ def overview():
         "date_start": str(EVENTS.day.min().date()), "date_end": str(EVENTS.day.max().date()),
         "categories": EVENTS.groupby("category").size().sort_values(ascending=False).head(6).to_dict(),
         "model_metrics": METRICS,
-        "notice": "Event-level data and forecasts are calculated from the supplied real dataset."
+        "notice": "Event-level data and forecasts are calculated from the supplied synthetic academic dataset."
     }
 
 
@@ -224,14 +224,14 @@ def scenario(body: ScenarioRequest):
         {"feature": "Scenario amount", "value": round(body.amount, 2), "interpretation": "Amount is transformed and used only as a model scenario input."},
         {"feature": "ATM capacity", "value": int(row.atm_count.iloc[0]), "interpretation": "This is a synthetic cell attribute."},
     ]
-    return {"city": body.city, "category": body.category, "risk_probability": round(probability, 4), "expected_event_count": round(expected, 2), "severity": _severity(probability), "explanation": importance, "disclaimer": "Scenario result calculated from real dataset."}
+    return {"city": body.city, "category": body.category, "risk_probability": round(probability, 4), "expected_event_count": round(expected, 2), "severity": _severity(probability), "explanation": importance, "disclaimer": "Scenario result calculated from the synthetic academic dataset."}
 
 
 @app.get("/api/alerts")
 def alerts(forecast_date: date, threshold: float = Query(0.55, ge=0.0, le=1.0)):
     payload = hotspots(forecast_date, int(CELLS[["city", "state"]].drop_duplicates().shape[0]))
     alerts_out = [x for x in payload["hotspots"] if x["risk_probability"] >= threshold]
-    return {"forecast_date": str(forecast_date), "threshold": threshold, "alerts": alerts_out, "notice": "Alerts generated from real dataset model output."}
+    return {"forecast_date": str(forecast_date), "threshold": threshold, "alerts": alerts_out, "notice": "Alerts generated from the synthetic academic dataset model output."}
 
 
 @app.get("/api/options")
@@ -286,7 +286,7 @@ def model_comparison():
         p = model.predict_proba(TEST[FEATURES])[:, 1]
         pred = (p >= 0.5).astype(int)
         rows.append({"model": name, "pr_auc": round(float(average_precision_score(y, p)), 3), "roc_auc": round(float(roc_auc_score(y, p)), 3), "precision": round(float(precision_score(y, pred, zero_division=0)), 3), "recall": round(float(recall_score(y, pred, zero_division=0)), 3), "f1": round(float(f1_score(y, pred, zero_division=0)), 3)})
-    return {"rows": rows, "notice": "Metrics are calculated on the chronological holdout of the real dataset."}
+    return {"rows": rows, "notice": "Metrics are calculated on the chronological holdout of the synthetic academic dataset."}
 
 
 @app.get("/api/explainability")
