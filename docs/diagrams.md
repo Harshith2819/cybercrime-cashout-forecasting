@@ -4,39 +4,26 @@ Render these Mermaid diagrams in GitHub or Mermaid Live.
 
 ```mermaid
 flowchart LR
-  CSV[Event and cell CSV files] --> NB[Jupyter analysis]
-  CSV --> API[FastAPI model service]
-  API --> WEB[React dashboard]
-  WEB --> MAP[Map and reports]
+  CSV[Bundled synthetic event and cell CSV files] --> WEB[React/Vite dashboard]
+  CSV --> NB[Jupyter analysis and model evaluation]
+  WEB --> MAP[Map, charts, alerts and CSV validation]
 ```
 
 ```mermaid
 flowchart TD
-  U[User] --> W[Website]
-  W --> A[FastAPI]
-  A --> F[Feature engineering]
-  F --> M[Classifier and regressor]
-  M --> R[Risk and count response]
+  U[User] --> W[Static website on Vercel]
+  W --> D[Browser-side CSV loader]
+  D --> A[Aggregations and illustrative rankings]
+  A --> R[Dashboard, map and explanation view]
 ```
 
 ```mermaid
 sequenceDiagram
   participant U as User
   participant W as React Website
-  participant A as FastAPI
-  participant M as ML Models
-  U->>W: Submit scenario
-  W->>A: POST scenario
-  A->>M: Build features and score
-  M-->>A: Probability and count
-  A-->>W: Explanation response
-  W-->>U: Map and decision-support view
-```
-
-```mermaid
-flowchart LR
-  Browser --> React
-  React --> FastAPI
-  FastAPI --> Models[Joblib model artifacts]
-  FastAPI --> MySQL[(MySQL optional persistence)]
+  participant C as Bundled CSV Files
+  U->>W: Open dashboard or submit scenario
+  W->>C: Load synthetic project data
+  C-->>W: Event and cell records
+  W-->>U: Browser-side academic visualisation
 ```

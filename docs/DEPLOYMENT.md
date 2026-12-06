@@ -1,13 +1,12 @@
-# Deployment Guide
+# Vercel deployment
 
-## Local
+The project website is a static Vite application. It loads bundled synthetic project CSV data directly in the browser.
 
-Start the API with `uvicorn main:app --reload --port 8000` from `backend/`, then start the website with `npm run dev` from the project root.
+1. Push the project to GitHub.
+2. In Vercel, select **Add New → Project** and import the repository.
+3. Set **Root Directory** to `website`.
+4. Confirm **Framework Preset: Vite**.
+5. Use **Build Command: `npm run build`** and **Output Directory: `dist`**.
+6. Select **Deploy**.
 
-## Hosted options
-
-- Render or Railway: deploy the `backend` folder as a Python service and configure environment variables.
-- Vercel: deploy the `website` folder after setting `VITE_API_BASE` to the deployed API URL.
-- MySQL: apply `database/schema.sql` before switching from the in-memory demo storage.
-
-Do not deploy real data without access controls, encryption, logging, review and legal authorization.
+No database, FastAPI service, environment variable, or Render deployment is required.

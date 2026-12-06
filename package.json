@@ -3,14 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "concurrently --names \"API,WEB\" --prefix-colors \"bgYellow.black,bgBlue.white\" \"npm run api\" \"npm run web\"",
-    "api": "call backend\\start.bat",
-    "web": "npm --prefix website install && npm --prefix website run dev -- --host 127.0.0.1 --port 5173 --strictPort",
+    "dev": "npm --prefix website install && npm --prefix website run dev -- --host 127.0.0.1 --port 5173 --strictPort",
+    "web": "npm run dev",
     "web:clean": "npm --prefix website install && npm --prefix website run dev -- --force --host 127.0.0.1 --port 5173 --strictPort",
     "build": "npm --prefix website run build",
     "install:website": "npm --prefix website install"
-  },
-  "devDependencies": {
-    "concurrently": "^9.1.0"
   }
 }
