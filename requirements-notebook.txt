@@ -1,0 +1,11 @@
+# Reproducible environment for notebooks/01_cashout_forecasting_workflow.ipynb
+jupyterlab>=4.0
+notebook>=7.0
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+seaborn>=0.13
+scikit-learn>=1.4
+shap>=0.45
+lime>=0.2
+statsmodels>=0.14
